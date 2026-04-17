@@ -1,0 +1,18 @@
+listen_addresses = '*'
+port = 5432
+max_connections = {{ pg_max_connections }}
+
+shared_buffers = {{ pg_shared_buffers }}
+work_mem = {{ pg_work_mem }}
+maintenance_work_mem = {{ pg_maintenance_work_mem }}
+effective_cache_size = {{ pg_effective_cache_size }}
+
+wal_level = replica
+archive_mode = on
+archive_command = 'test ! -f /var/lib/pgsql/{{ postgresql_version }}/backups/%f && cp %p /var/lib/pgsql/{{ postgresql_version }}/backups/%f'
+
+log_destination = 'stderr'
+logging_collector = on
+log_directory = 'log'
+log_filename = 'postgresql-%a.log'
+log_truncate_on_rotation = on
