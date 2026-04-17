@@ -1,0 +1,13 @@
+---
+roles:
+  - name: chrony
+    src: https://github.com/DenisKokorin/ansible-role-chrony
+    version: main
+  
+  - name: nginx
+    src: https://github.com/DenisKokorin/ansible-role-nginx
+    version: main
+
+  - name: postgresql
+    src: https://github.com/DenisKokorin/ansible-role-postgresql
+    version: main

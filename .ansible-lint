@@ -1,0 +1,11 @@
+---
+exclude_paths:
+  - .git/
+  - .vscode/
+  - tests/
+
+parseable: true
+
+quiet: false
+
+profile: production

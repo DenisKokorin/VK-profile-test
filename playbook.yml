@@ -1,0 +1,17 @@
+---
+- name: Deploy Infrastructure
+  hosts: all
+  become: true
+  roles:
+    - { role: chrony, tags: chrony }
+    - { role: nginx, tags: nginx }
+    - { role: postgresql, tags: db }
+
+  post_tasks:
+    - name: Final Summary Report
+      ansible.builtin.debug:
+        msg:
+          - "Nginx Version Info: {{ hostvars[inventory_hostname]['nginx_check_v']['stderr'] | default('Unknown') }}"
+          - "Nginx Access Log Location: {{ nginx_access_log }}"
+          - "Nginx Error Log Location: {{ nginx_error_log }}"
+      tags: nginx
